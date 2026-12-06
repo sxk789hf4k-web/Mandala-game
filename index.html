@@ -30,14 +30,14 @@ button {
 }
 .skull { font-size: 90px; }
 p { color: #aaa; }
-</style>
+#board{position:relative;width:100%;max-width:550px;margin:12px auto;aspect-ratio:1;background:#180e12;border:1px solid #713b3b;border-radius:8px}#board svg{width:100%;height:100%;display:block}.dice{font-size:48px;color:#fff;letter-spacing:12px}.reserve{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.token{display:inline-block;width:13px;height:13px;border-radius:50%;margin:2px;border:1px solid white} [hidden]{display:none!important}</style>
 </head>
 <body>
-<div class="skull">💀</div>
+<main id="menu"><div class="skull">💀</div>
 <h1>МАНДОВОШКА 2.0</h1>
 <p>HORROR EDITION</p>
 <p>2–4 игрока • 5 фишек • 2 кубика</p>
-<button onclick="alert('Комнаты в разработке')">
+<button onclick="openBoard()">Локальная игра — поле</button><button onclick="alert('Комнаты в разработке')">
 Создать комнату
 </button>
 <button onclick="alert('Подключение в разработке')">
@@ -46,6 +46,19 @@ p { color: #aaa; }
 <button onclick="alert('Правила готовятся')">
 Правила игры
 </button>
-<p>ALPHA VERSION 0.1</p>
-</body>
+<p>ALPHA VERSION 0.2</p>
+</main><section id="game" hidden><h1>МАНДОВОШКА</h1><p>Прототип поля • 0.2</p><div id="board"></div><div class="reserve" id="reserve"></div><div class="dice" id="dice">⚀ ⚀</div><button id="roll">Бросить кубики</button><p id="status">Тест кубиков. Движение фишек пока не реализовано.</p><button onclick="document.getElementById('game').hidden=true;document.getElementById('menu').hidden=false">В меню</button></section><script>
+const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 450 450');document.getElementById('board').append(svg);
+function shape(tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt)e.textContent=txt;svg.append(e);return e}
+const cells=new Map();function cell(x,y,fill,label){const key=x+','+y;if(cells.has(key))throw Error('duplicate cell');cells.set(key,1);shape('rect',{x:x*30+1,y:y*30+1,width:28,height:28,rx:3,fill,stroke:'#9a7777','stroke-width':.7});if(label)shape('text',{x:x*30+15,y:y*30+20,fill:'#fff','font-size':13,'text-anchor':'middle'},label)}
+const portals=[[0,5,5,0],[9,0,14,5],[14,9,9,14],[5,14,0,9]];const ends=new Set(portals.flatMap(p=>[p[0]+','+p[1],p[2]+','+p[3]]));
+for(let y=0;y<15;y++)for(let x=0;x<15;x++)if(x===0||y===0||x===14||y===14)cell(x,y,ends.has(x+','+y)?'#b91c35':'#382b30');
+for(let i=1;i<=5;i++){cell(7,i,'#285d42');cell(14-i,7,'#285d42');cell(7,14-i,'#285d42');cell(i,7,'#285d42')}
+for(let i=0;i<3;i++){cell(1,1+i,'#704326',[6,5,3][i]);cell(11+i,1,'#704326',[3,5,6][i]);cell(13,11+i,'#704326',[3,5,6][i]);cell(1+i,13,'#704326',[6,5,3][i])}
+for(const [a,b,c,d] of portals)shape('line',{x1:a*30+15,y1:b*30+15,x2:c*30+15,y2:d*30+15,stroke:'#ff4055','stroke-width':3,'stroke-dasharray':'5 4',opacity:.8});
+shape('text',{x:225,y:237,'text-anchor':'middle','font-size':35,fill:'#ddd'},'☠');if(cells.size!==88)throw Error('wrong cell count');
+for(const color of ['#f04c4c','#4c9aff','#f5cb42','#53d68a']){const group=document.createElement('span');for(let i=0;i<5;i++){const t=document.createElement('i');t.className='token';t.style.background=color;group.append(t)}document.getElementById('reserve').append(group)}
+function openBoard(){document.getElementById('menu').hidden=true;document.getElementById('game').hidden=false}
+document.getElementById('roll').onclick=()=>{const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);document.getElementById('dice').textContent=[a,b].map(n=>'⚀⚁⚂⚃⚄⚅'[n-1]).join(' ');document.getElementById('status').textContent='Выпало '+a+' и '+b+'. Приоритет: '+Math.max(a,b)+'. Тест кубиков.'};
+</script></body>
 </html>
