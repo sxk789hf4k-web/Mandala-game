@@ -77,7 +77,7 @@ let rolling=false;roll.onclick=()=>{if(rolling||active||winner!==null||!netAllow
 
 
 const onlineStatus=document.getElementById('onlineStatus');
-const app=initializeApp({apiKey:"AIzaSyDZ_zbBLNazg4F4Hfma9mVvLYhJ1U",authDomain:"mandavoshka-228.firebaseapp.com",projectId:"mandavoshka-228",databaseURL:"https://mandavoshka-228-default-rtdb.europe-west1.firebasedatabase.app/",appId:"1:86371120479:web:7273108ef6506f4e5572ea"});
+const app=initializeApp({apiKey:"AIzaSyDZ_zbBLNazg4F4Hfma9mVvLYqTWyVhJ1U",authDomain:"mandavoshka-228.firebaseapp.com",databaseURL:"https://mandavoshka-228-default-rtdb.europe-west1.firebasedatabase.app",projectId:"mandavoshka-228",storageBucket:"mandavoshka-228.firebasestorage.app",messagingSenderId:"86371120479",appId:"1:86371120479:web:7273108ef6506f4e5572ea"});
 const db=getDatabase(app),auth=getAuth(app);
 function netAllowed(){return netRole===null||ready&&(receiving||(!busy&&player===netRole));}
 function failNet(msg){ready=false;onlineStatus.textContent=msg;alert(msg);}
